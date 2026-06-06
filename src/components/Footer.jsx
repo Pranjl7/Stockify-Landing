@@ -71,7 +71,7 @@ function Footer() {
     },
   ];
   return (
-    <div className=" bg-slate-900 text-white flex pt-15 justify-between mt-10 px-15 h-100 rounded-t-2xl mx-10">
+    <div className="bg-slate-900 text-white flex pt-15 justify-between mt-10 px-15 h-100 rounded-t-2xl mx-10">
       <div className="flex flex-col gap-y-4">
         <Link to={'/'} className="flex space-x-1 items-center">
           <img className="size-7" src="/assets/stockify-logo-white.svg" alt="" />
@@ -85,7 +85,7 @@ function Footer() {
           @2026 Stockify Research.inc
         </a>
       </div>
-      <div className="flex gap-x-15">
+      <div className="hidden lg:flex gap-x-15">
         <ul className="flex flex-col gap-y-3">
           <h1 className="text-md font-semibold">Links</h1>
           {Links.map((e, index) => (

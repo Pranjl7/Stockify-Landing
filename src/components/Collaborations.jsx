@@ -25,9 +25,9 @@ function Collaborations() {
     },
   ];
   return (
-    <div className="w-full px-30 flex items-center justify-around mt-5 mask-fade-x overflow-hidden">
+    <div className="w-[80%] mx-auto flex items-center justify-around mt-5 overflow-hidden">
       {icons.map((icon, index) => (
-        <img key={index} src={icon.href} alt={icon.title} className="size-25 opacity-80" />
+        <img key={index} src={icon.href} alt={icon.alt} className="size-25 opacity-80" />
       ))}
     </div>
   );

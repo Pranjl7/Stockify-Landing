@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 function Questions() {
-  const [dropdown, setDropdown] = useState(false);
+  const [dpindex, setDpindex] = useState([]);
 
   const questions = [
     {
@@ -31,10 +31,20 @@ function Questions() {
         "Stockify's predictions are based on data patterns and probabilistic models, not guarantees. They are best used as decision-support tools alongside personal research, market news, and risk analysis—not as sole investment advice.",
     },
   ];
+
+  function handledropdown(index) {
+    if (dpindex.includes(index)) {
+      const filteredarray = dpindex.filter(e => e != index);
+      setDpindex(filteredarray);
+    } else {
+      setDpindex(e => [...e, index]);
+    }
+  }
+
   return (
     <div className="w-[60%] mx-auto flex flex-col items-center gap-y-12 my-20">
       <div className="flex flex-col items-center gap-y-4">
-        <img className="size-18" src="/assets/questions.svg" alt="" />
+        <img className="size-18" src="/assets/questions.svg" alt="svg" />
         <h1 className="text-3xl font-semibold">Frequently asked questions</h1>
         <p className="font-medium text-sm text-black/70">
           Everything you need to know about Stockify
@@ -43,17 +53,24 @@ function Questions() {
       <div className="w-full flex flex-col gap-y-4 items-center">
         {questions.map((e, index) => (
           <div
-            onClick={() => setDropdown(e => !e)}
-            className="flex justify-between w-full px-8 border border-black/10 rounded-lg py-5 cursor-pointer overflow-hidden"
+            key={index}
+            onClick={() => handledropdown(index)}
+            className="flex flex-col gap-y-5 w-full px-8 border border-black/10 rounded-lg py-5 cursor-pointer overflow-hidden"
           >
-            <div className="text-md font-medium" key={index}>
-              {e.question}
+            <div className="flex justify-between w-full">
+              <div className="text-md font-medium">{e.question}</div>
+              <img
+                className={`size-5 ml-4 transition-transform duration-300 ${dpindex.includes(index) ? 'rotate-180' : null}`}
+                src="/assets/arrow-down.svg"
+                alt="svg"
+              />
             </div>
-            <img
-              className="size-5 ml-4"
-              src={dropdown ? '/assets/arrow-up.svg' : '/assets/arrow-down.svg'}
-              alt=""
-            />
+
+            {dpindex.includes(index) && (
+              <div className="border-t border-black/10 pt-4 text-md font-medium text-black/70">
+                {e.answer}
+              </div>
+            )}
           </div>
         ))}
       </div>

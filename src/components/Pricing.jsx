@@ -10,7 +10,7 @@ function Pricing() {
         </p>
       </div>
 
-      <div className="flex items-center justify-center gap-x-4">
+      <div className="flex flex-wrap gap-y-10 items-center justify-center gap-x-4">
         <div className="border border-black/10 rounded-2xl p-1">
           <div className="rounded-2xl flex flex-col p-4 pr-5 pt-4 bg-linear-to-b from-[#eff6ff] via-[#ffff] to-[#ffff]">
             <h1 className="text-sm font-semibold mb-0.5">FREE</h1>

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 const Navbar = () => {
-  const [dropdown, setDropdown] = useState(false);
+  const [activeDropdownIndex, setActiveDropdownIndex] = useState(null);
   const links = [
     {
       href: '/product',
@@ -33,13 +33,17 @@ const Navbar = () => {
         <p className="text-lg font-bold">Stockify</p>
       </Link>
 
-      <div className="flex items-center justify-center space-x-8 text-sm font-medium">
+      <div className="hidden lg:flex items-center justify-center space-x-8 text-sm font-medium">
         {links.map((link, index) => (
-          <Link key={index} to={link.href} onClick={() => setDropdown(e => !e)}>
+          <Link 
+            key={index} 
+            to={link.href} 
+            onClick={() => setActiveDropdownIndex(prev => prev === index ? null : index)}
+          >
             {link.title}
             <img
               className="inline-block size-4 ml-1"
-              src={dropdown ? '/assets/arrow-up.svg' : '/assets/arrow-down.svg'}
+              src={activeDropdownIndex === index ? '/assets/arrow-up.svg' : '/assets/arrow-down.svg'}
               alt=""
             />
           </Link>

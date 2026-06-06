@@ -6,8 +6,72 @@
   --font-inter: 'Inter', sans-serif;
 }
 
-  @layer utilities {
-    .mask-fade-x{
-      mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
-    }
+/* Responsive layout adjustments for mobile/tablet screen sizes */
+@media (max-w: 1200px) {
+  main.max-w-6xl {
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
   }
+}
+
+@media (max-w: 768px) {
+  /* Hero Heading responsiveness */
+  .text-5xl {
+    font-size: 2.25rem !important; /* 36px */
+  }
+  .leading-15 {
+    line-height: 2.75rem !important;
+  }
+
+  /* Block width overrides for layout sections */
+  .w-\[80\%\] {
+    width: 95% !important;
+  }
+  .w-\[60\%\] {
+    width: 95% !important;
+  }
+
+  /* FAQ block padding adjustment */
+  .px-8 {
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+  }
+
+  /* Collaboration logo grid scaling and wrapping */
+  .size-25 {
+    width: 4.5rem !important;
+    height: 4.5rem !important;
+  }
+  .justify-around {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 1.5rem !important;
+  }
+
+  /* Pricing cards layout and stack overrides */
+  .gap-x-4 {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 1.5rem !important;
+  }
+  .gap-x-4 > div {
+    width: 100% !important;
+    max-w: 340px !important;
+  }
+}
+
+@media (max-w: 1024px) {
+  /* Footer layout and sizing overrides */
+  div.bg-slate-900 {
+    flex-direction: column !important;
+    height: auto !important;
+    padding-top: 3rem !important;
+    padding-bottom: 4rem !important;
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+    margin-left: 1rem !important;
+    margin-right: 1rem !important;
+    align-items: flex-start !important;
+    gap: 2.5rem !important;
+  }
+}
